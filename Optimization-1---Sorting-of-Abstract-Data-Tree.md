@@ -12,7 +12,7 @@ The rholang code is internally represented as ADT(Abstract Data Tree). And it ha
 
 The scala edition [rchain/models/rholang/sorter](https://github.com/rchain/rchain/tree/staging/models/src/main/scala/coop/rchain/models/rholang/sorter) creates a score-tree for ADT, and then sorting ADTs by comparing score-trees in depth-first order. The score-tree gets a similar size as ADT. If the rholang code is long and complicated, the ADT gets big, so does score tree. But in real world, we don't need traverse the entire tree to determine their order. In most cases, the order can be determined with just a few comparison.  
 
-Sorting is in the frequent execution path of every reduction. Building an entire score-tree for ADT is a big waste on CPU.
+Sorting is in the frequent execution path of every reduction. Building an entire score-tree for ADT is a big waste on CPU and memory.
 
 ## The Solution
 
