@@ -27,6 +27,6 @@ pub trait Sortable{
 }
 ```
 
-Type implementing `Scorable` trait will build the score-tree. Rather than building the entire score tree at once, it returns a `ScoreTreeIter` whose `next()` function returns the next node in score tree.  
+Type implementing `Scorable` trait will build the score-tree. Rather than building the entire score tree at once, it returns a `ScoreTreeIter` whose `next()` function returns the next node in score tree. The node of score tree is built when it is required. 
 
 Type implementing `Sortable` trait sorts its internal data members by leverage of `ScoreTreeIter`. To compare two score trees, compare the next nodes returned by either tree. In real world, it is usually very soon to get an non-equal comparison result, then the order is determined and no need to complete traverse. Thus, a lot of CPU and memory are saved.
