@@ -20,7 +20,7 @@ for(x <- @{a+b}) {
 3. **Join**<br />
    Receive could consume from multiple channels at the same time. <br />E.g. `for(_ <- a; _ <- b; _ <- c) | for(_ <- c; _ <- d; _ <- f)`. 
 
-Produce and consumes can execute parallelly but synchronization cannot be avoided. The pattern matching/join makes the situation complication. To solve the problem, the Scala edition takes use of [locks](https://github.com/rchain/rchain/tree/dev/rspace/src/main/scala/coop/rchain/rspace/concurrent) heavily. That works but it does not scale well, especially lock contentions could eliminate virtually all of the performance benefit of parallelism.
+Produce and consumes can execute parallelly but synchronization cannot be avoided. The pattern matching/join makes the situation complicated. To solve the problem, the Scala edition takes use of [locks](https://github.com/rchain/rchain/tree/dev/rspace/src/main/scala/coop/rchain/rspace/concurrent) heavily. That works but it does not scale well, especially lock contentions could eliminate virtually all of the performance benefit of parallelism.
 
 **Can we have a tuplespace without lock but still work correctly?**
 
