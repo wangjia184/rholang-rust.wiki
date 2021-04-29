@@ -90,7 +90,7 @@ Whenever a task intends to perform changes to a `Transit`, it replaces the `ones
 
 It can be seen as a pipeline. Each task hooks to the result of previous task on the same channel(name). The `Transit` is sent through the pipes and operations are performed.
 
-transit.jpg
+[[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/transit.jpg|alt=octocat]]
 
 The tuplespace is a HashMap whose value is the `TransitPort` of each channel(name). Whenever a task needs to access a channel(name), it looks up the `TransitPort` and access `Transit` in the approach described above.
 
@@ -98,9 +98,10 @@ The tuplespace is a HashMap whose value is the `TransitPort` of each channel(nam
 transit_port_map : FxHashMap<Hash, Rc<RefCell<TransitPort>>>
 ```
 
+[[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/transit2.jpg|alt=octocat]]
+
 The channels in tuplespace can be accessed in parallel without affecting each other.
 
-transit3.jpg
 
 **But what about joins?**
 A task might access multiple channels together.  For example, 
@@ -112,7 +113,12 @@ for( _ <- a; _ <- b; _ <- e) { Y }
 
 When X and Y both consume `a` and `b`, if X acquires `a` and waiting for `b`, while Y acquires `b` and waiting for `a`, that is dead lock!
 
-The key to avoid deadlock is to avoid recursive dependency. `Coordinator` accepts all the sends and receives, and arrange them to avoid recursive dependency.
+The key to avoid deadlock is to avoid recursive dependency. 
+
+
+[[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/transit3.jpg|alt=octocat]]
+
+`Coordinator` accepts all the sends and receives, and arrange them to avoid recursive dependency.
 
 transit4.jpg
 
