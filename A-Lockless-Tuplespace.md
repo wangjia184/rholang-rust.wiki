@@ -149,7 +149,7 @@ fn run(&mut self) {
     }
 ```
 
-The work done by `Coordinator` is very simple. First looks up all the `TransitPort` required by the send/receive, create new `Receiver` to them and attach the task to handle them. And spawn the async tasks to actually handle them. Because it is a lightweight coroutine, it will not be a bottleneck of the system.
+The work done by `Coordinator` is very simple. First looks up all the `TransitPort` required by the send/receive, create new `Receiver` to them and attach the task to handle them. And spawn coroutine to actually handle them. Because the job of coordinator is very simple, it will not be a bottleneck of the system.
 
 
 [[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/transit4.jpg|alt=octocat]]
