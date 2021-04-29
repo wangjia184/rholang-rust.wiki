@@ -118,8 +118,46 @@ The key to avoid deadlock is to avoid recursive dependency.
 
 [[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/transit3.jpg|alt=octocat]]
 
-`Coordinator` accepts all the sends and receives, and arrange them to avoid recursive dependency.
-
-transit4.jpg
+[Coordinator](https://github.com/wangjia184/rholang-rust/blob/0.0.1/rho_runtime/src/storage/coordinator.rs#L163-L185) handles all the sends and receives, and arrange them to avoid recursive dependency.
 
 
+```
+fn run(&mut self) {
+        loop {
+            while let Some(pending_task) = self.share.queue.pop() {
+                match  pending_task {
+                    PendingTask::Install(install) => {
+                        self.handle_install(install)
+                    },
+                    PendingTask::Produce(produce) => {
+                        self.handle_produce(produce)
+                    },
+                    PendingTask::Consume(consume) => {
+                        self.handle_consume(consume);
+                    },
+                    PendingTask::Join(join_task) => {
+                        self.handle_join(join_task);
+                    }
+                    PendingTask::Uninstall => {
+                        return;
+                    }
+                }
+            }
+            self.share.notify.notified().await;
+        }
+        
+    }
+```
+
+The work done by `Coordinator` is very simple. First looks up all the `TransitPort` required by the send/receive, create new `Receiver` to them and attach the task to handle them. And spawn the async tasks to actually handle them. Because it is a lightweight coroutine, it will not be a bottleneck of the system.
+
+
+[[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/transit4.jpg|alt=octocat]]
+
+Also the spawn tasks `await` on the receivers, and perform the actual job when all required `Transit`s are ready. And if synchronization is required, they are naturally piped and no data race, no locks, no cost.  And parallelism is still maximized.
+
+# Looking Ahead
+
+Even after persistent layer is added, this model still works well. We can decouple the IO from the execution part. We can have Write-Ahead-Log to write to LMDB without blocking the execution. We only need read once from LMDB for certain name into in-memory tuplespace.
+
+[[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/unknown.png|alt=octocat]]  
