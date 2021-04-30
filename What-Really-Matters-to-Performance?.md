@@ -11,7 +11,7 @@ Besides these reasons, a major one is left out there.
 
 In the context of performance, there are two kinds of work, CPU-bound and IO-bound.  For a rholang-interpreter alike application, most of work(e.g. normalization/reducation) is bound to CPU.
 
-### Light Speed is Limited, Memory is Slow
+# Light Speed is Limited, Memory is Slow
 
 A modern CPU typically works at frequency 3G Hz, that is 3x10⁹ cycles per second if simply consider one core. While light speed is about 3x10⁸ m/s, that is to say, within a CPU cycle, light can only move about a decimeter distance. That's the limit of signal velocity.
 
@@ -28,7 +28,7 @@ The above info graphics shows the CPU cycles required by each kind of operation.
 
 Thus it is critical important to leverage CPU cache for CPU-bound tasks.
 
-### CPU Cache Locality
+# CPU Cache Locality
 
 CPU predicts which memory pages to be cached basing on locality. And there are two crucial types of locality. 
 
@@ -36,14 +36,14 @@ CPU predicts which memory pages to be cached basing on locality. And there are t
 
 * **Spatial Locality** (a.k.a Space Locality) If a particular storage location is referenced at a particular time, then it is likely that nearby memory locations will be referenced in the near future.
 
-#### Temporal Locality
+## Temporal Locality
 
 Let's analyze the temporal locality first. The RNode is coded with scala in a functional programing style. The functional programing makes the code tidy and stateless, no side-effect, and also looks beautiful. There is no problem for functional programing itself. However, functional programing is usually paired with immutable data structures. 
 
 Whenever changes are required on immutable data structures, the old data is dropped and new data is allocated. Take the [ParSortMatcher](https://github.com/rchain/rchain/blob/dev/models/src/main/scala/coop/rchain/models/rholang/sorter/ParSortMatcher.scala) as an example, everytime when it is called, new `Seq` are allocated. It is hard to heat the same memory location. Even worse, the size of CPU cache is very small, (e.g. L1 data cache is just 32KB). Rememebr that all memory pages must be cached before accessing. When new memory reference need be accessed, CPU has to evict some old cache. From CPU's view, there is no JVM, CPU sees the original immutable data are accessed recently. Even the original memory reference are collected from JVM's view, CPU will not likely evict them. Instead, CPU evicts other memory reference which might be useful. Thus, **immutable data structures fails CPU cache prediction!**  If you look at the [same part](https://github.com/wangjia184/rholang-rust/blob/main/model/src/ordering/sort_par.rs#L190-L194) of Rust edition, it performs in-place operation instead.
 
 
-#### Spatial Locality
+## Spatial Locality
 
 There are two kinds of allocation, stack and heap. 
 
@@ -59,10 +59,10 @@ While in Rust, data are allocated on stack by default except a few types(e.g.`Bo
 
 
 
-### Conclusion
+# Conclusion
 
 JVM is not a right choice to implement performance-critical CPU-bound tasks. Scala makes the situation worse by immutable data structures. When people are surprised by Rust outperforms 70 times, I am surprised by that, the Scala edition is not 100 times slower than the Rust edition. That should thank to the smart design of modern CPU to handle stalled instructions.
 
-### About Me
+## About Me
 
 I am a software developer with near 30-years coding experience in many different programing languages since my childhood. Recent decade I have been working as software architect to design high-performance systems. That's why I deeply understand why scalability and rho-calculus is so amazing. But if RhoVM is two orders of magnitude slower, it makes no sense to scale.
