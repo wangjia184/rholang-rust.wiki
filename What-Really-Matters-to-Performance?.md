@@ -20,7 +20,7 @@ Suppose a CPU instruction loads a value from certain main memory location within
 [[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/cache.png|alt=octocat]]
 
 
-When an instruction loads or stores certain memory location, the memory page must be loaded into CPU cache line. In another words, **all memory must be mapped into CPU cache before accessing**. If CPU tries to load or store a memory location which is missing in CPU cache, the instruction is stalled there and has to wait till the memory page is fetched into cache.
+When an instruction loads certain memory location, the memory page must be loaded into CPU cache line. In another words, **all memory must be mapped into CPU cache before accessing**. If CPU tries to load a memory location which is missing in CPU cache, the instruction is stalled there and has to wait till the memory page is fetched into cache.
 
 [[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/infographics.png|alt=octocat]]
 
