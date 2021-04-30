@@ -17,11 +17,12 @@ A modern CPU typically works at frequency 3G Hz, that is 3x10⁹ cycles per seco
 
 Suppose a CPU instruction loads a value from certain main memory location within a CPU cycle, the memory cell must be connected by a metallic path whose length cannot exceed 5cm as it is a double journey. And all the gates on the path must operate with near zero time, that is impractical for manufacture. The main memory access time is about 50 ns. CPU has to wait for ~100 cycles to access the main memory. As a result, processor designers added CPU internal caches (L1/L2/L3) to reduce the penalty of main memory access. Please don't be surprised if one day L4 is added to CPU.
 
-![](./cache.png)
+[[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/cache.png|alt=octocat]]
+
 
 When an instruction loads or stores certain memory location, the memory page must be loaded into CPU cache line. In another words, **all memory must be mapped into CPU cache before accessing**. If CPU tries to load or store a memory location which is missing in CPU cache, the instruction is stalled there and has to wait till the memory page is fetched into cache.
 
-![](./infographics.png) 
+[[https://github.com/wangjia184/rholang-rust/blob/0.0.1/images/infographics.png|alt=octocat]]
 
 The above info graphics shows the CPU cycles required by each kind of operation. The exact number does not make much sense, just pay attention to the order of magnitude. Suppose CPU is executing an ADD instruction, if the referenced memory is missed in register and cache, the CPU cycles differ by two orders of magnitude from the case when it is hit in register, **that is 100 times slow!**
 
@@ -61,8 +62,8 @@ While in Rust, data are allocated on stack by default except a few types(e.g.`Bo
 
 # Conclusion
 
-JVM is not a right choice to implement performance-critical CPU-bound tasks. Scala makes the situation worse by immutable data structures. When people are surprised by Rust outperforms 70 times, I am surprised by that, the Scala edition is not 100 times slower than the Rust edition. That should thank to the smart design of modern CPU to handle stalled instructions.
+JVM is not the right choice to implement performance-critical CPU-bound tasks. Scala makes the situation worse by immutable data structures. When people are surprised by Rust outperforms 70 times, I am surprised by that, the Scala edition is not 100 times slower than the Rust edition. That should thank to the smart design of modern CPU to handle stalled instructions.
 
 ## About Me
 
-I am a software developer with near 30-years coding experience in many different programing languages since my childhood. Recent decade I have been working as software architect to design high-performance systems. That's why I deeply understand why scalability and rho-calculus is so amazing. But if RhoVM is two orders of magnitude slower, it makes no sense to scale.
+I am a software developer with nearly 30-years coding experience in many different programing languages since my childhood. Recent decade I have been working as software architect to design high-performance systems. That's why rho-calculus's scalability is so amazing to me. But if RhoVM is two orders of magnitude slower, it makes no sense to scale.
