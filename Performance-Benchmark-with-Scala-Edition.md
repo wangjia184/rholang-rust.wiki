@@ -53,7 +53,7 @@ It is a single command to launch the docker container by mounting the source cod
 ```bash
 sudo docker run -ti \
     -v $CURRENT_DIR/bench1.rho:/source.rho \
-    wangjia184/rho_runtime:0.0.1 /source.rho
+    wangjia184/rho_runtime:0.0.2 /source.rho
 ```
 
 ## How test is performed?
