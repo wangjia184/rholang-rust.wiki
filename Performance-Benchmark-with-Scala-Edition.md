@@ -1,5 +1,10 @@
 **UPDATE 2021-05-02**: Tried some optimization in Rust edition, the result is updated.
 
+Source code 
+
+v0.0.1: https://github.com/wangjia184/rholang-rust/tree/0.0.1
+v0.0.2: https://github.com/wangjia184/rholang-rust/tree/0.0.2
+
 The prototype of rho-runtime is out, it only supports a few keywords, including send/receive/par/if/int, with an in-memory tuplespace. Although the language feature is limited at this moment, no pattern matching, even error check is not all in place, still we can perform a test to compare its performance with the Scala edition.
 
 Thanks to @zsluedem, he provides a special edition of Scala RNode, which gets rid of LMD, performs tuplespace operations in memory, and also outputs the reduction duration in console window. Without his assistance, we cannot have this test.
