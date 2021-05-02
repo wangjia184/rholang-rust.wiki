@@ -1,3 +1,5 @@
+**UPDATE 2021-05-02**: Tried some optimization in Rust edition, the result is updated.
+
 The prototype of rho-runtime is out, it only supports a few keywords, including send/receive/par/if/int, with an in-memory tuplespace. Although the language feature is limited at this moment, no pattern matching, even error check is not all in place, still we can perform a test to compare its performance with the Scala edition.
 
 Thanks to @zsluedem, he provides a special edition of Scala RNode, which gets rid of LMD, performs tuplespace operations in memory, and also outputs the reduction duration in console window. Without his assistance, we cannot have this test.
@@ -98,9 +100,10 @@ new cnt, x, sumx, y, sumy, z, sumz, v, sumv, u, sumu, q, sumq, w, sumw, stdout(`
 |    Edition | Round 1 |  Round 2 | Round 3 | 
 | ---------- | -------:| --------:|--------:|
 | Scala      | 43538 ms| 41709 ms | 41623 ms| 
-| Rust       |  563 ms |  578ms   | 562 ms  |
+| Rust 0.0.1 |  563 ms |  578ms   | 562 ms  |
+| Rust 0.0.2 |  418 ms |  410ms   | 389 ms  |
 
-**41623 ms / 562 ms = 74 times**
+**41623 ms / 389 ms = 107 times**
 
 
 ## Case 2 - Sequence Execution
@@ -123,6 +126,7 @@ new countCh, sumCh, stdout(`rho:io:stdout`) in {
 |    Edition | Round 1 |  Round 2   | Round 3   | 
 | ---------- | -------:| ----------:|----------:|
 | Scala      |112195 ms| 109148 ms  | 108708 ms | 
-| Rust       |  3676 ms|  3690ms    | 3393 ms   |
+| Rust 0.0.1 |  3676 ms|  3690ms    | 3393 ms   |
+| Rust 0.0.2 |  3020 ms |  3106 ms  | 3109 ms   |
 
-**108708 ms / 3393 ms = 32 times**
+**108708 ms / 3020 ms = 35 times**
