@@ -1,4 +1,4 @@
-As you may notice in the [performance comparison](https://github.com/wangjia184/rholang-rust/wiki/Performance-Benchmark-with-Scala-Edition,-70-times-faster!) between Scala edition and Rust edition, the latter outperforms ~30x in sequence execution, and when the rholang code can be executed concurrently or parallelly, it outperforms ~70x! That means the Rust edition scales much better. One of the secrets is its distinct lockless tuplespace.
+As you may notice in the [performance comparison](https://github.com/wangjia184/rholang-rust/wiki/Performance-Benchmark-with-Scala-Edition,-70-times-faster!) between Scala edition and Rust edition, the latter outperforms ~30x in sequence execution, and when the rholang code can be executed concurrently or parallelly, it outperforms ~100x! That means the Rust edition scales much better. One of the secrets is its distinct lockless tuplespace.
 
 # The Problem
 
