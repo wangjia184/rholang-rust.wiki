@@ -1,5 +1,6 @@
 **UPDATE 2021-05-02**: Tried some optimization in Rust edition, the result is updated.
-**UPDATE 2021-05-08**: Tried some optimization in Rust edition, the result is updated.
+
+**UPDATE 2021-05-08**: Tried more optimization in Rust edition.
 
 Source code 
 
