@@ -55,7 +55,7 @@ It is a single command to launch the docker container by mounting the source cod
 ```bash
 sudo docker run -ti \
     -v $CURRENT_DIR/bench1.rho:/source.rho \
-    wangjia184/rho_runtime:0.0.2 /source.rho
+    wangjia184/rho_runtime:0.0.3 /source.rho
 ```
 
 ## How test is performed?
@@ -104,14 +104,13 @@ new cnt, x, sumx, y, sumy, z, sumz, v, sumv, u, sumu, q, sumq, w, sumw, stdout(`
 }
 ```
 
-|    Edition | Round 1 |  Round 2 | Round 3 | 
-| ---------- | -------:| --------:|--------:|
-| Scala      | 43538 ms| 41709 ms | 41623 ms| 
-| Rust 0.0.1 |  563 ms |  578ms   | 562 ms  |
-| Rust 0.0.2 |  418 ms |  410ms   | 389 ms  |
-| Rust 0.0.3 |  348 ms |  328ms   | 350 ms  |
+|    Edition | Round 1 |  Round 2 | Round 3 | Times     |
+| ---------- | -------:| --------:|--------:|----------:|
+| Scala      | 43538 ms| 41709 ms | 41623 ms| x 1       |
+| Rust 0.0.1 |  563 ms |  578ms   | 562 ms  | x 74      |
+| Rust 0.0.2 |  418 ms |  410ms   | 389 ms  | x 107     |
+| Rust 0.0.3 |  348 ms |  328ms   | 350 ms  | x 126     |
 
-**41623 ms / 328 ms = 126 times**
 
 
 ## Case 2 - Sequence Execution
@@ -131,10 +130,9 @@ new countCh, sumCh, stdout(`rho:io:stdout`) in {
 }
 ```
 
-|    Edition | Round 1 |  Round 2   | Round 3   | 
-| ---------- | -------:| ----------:|----------:|
-| Scala      |112195 ms| 109148 ms  | 108708 ms | 
-| Rust 0.0.1 |  3676 ms|  3690ms    | 3393 ms   |
-| Rust 0.0.2 |  3020 ms |  3106 ms  | 3109 ms   |
-| Rust 0.0.3 |  2248 ms |  2224 ms  | 2236 ms   |
-**108708 ms / 2224 ms = 48 times**
+|    Edition | Round 1 |  Round 2   | Round 3   | Times      |
+| ---------- | -------:| ----------:|----------:|-----------:|
+| Scala      |112195 ms| 109148 ms  | 108708 ms |  x 1       |
+| Rust 0.0.1 |  3676 ms|  3690ms    | 3393 ms   | x 32       |
+| Rust 0.0.2 |  3020 ms |  3106 ms  | 3109 ms   | x 35       |
+| Rust 0.0.3 |  2248 ms |  2224 ms  | 2236 ms   | x 48       | 
