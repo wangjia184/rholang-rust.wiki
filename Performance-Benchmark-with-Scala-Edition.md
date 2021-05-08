@@ -1,9 +1,11 @@
 **UPDATE 2021-05-02**: Tried some optimization in Rust edition, the result is updated.
+**UPDATE 2021-05-08**: Tried some optimization in Rust edition, the result is updated.
 
 Source code 
 
 * v0.0.1: https://github.com/wangjia184/rholang-rust/tree/0.0.1
-* v0.0.2: https://github.com/wangjia184/rholang-rust/tree/optimization
+* v0.0.2: 
+& v0.0.3: https://github.com/wangjia184/rholang-rust/tree/main
 
 The prototype of rho-runtime is out, it only supports a few keywords, including send/receive/par/if/int, with an in-memory tuplespace. Although the language feature is limited at this moment, no pattern matching, even error check is not all in place, still we can perform a test to compare its performance with the Scala edition.
 
@@ -107,8 +109,9 @@ new cnt, x, sumx, y, sumy, z, sumz, v, sumv, u, sumu, q, sumq, w, sumw, stdout(`
 | Scala      | 43538 ms| 41709 ms | 41623 ms| 
 | Rust 0.0.1 |  563 ms |  578ms   | 562 ms  |
 | Rust 0.0.2 |  418 ms |  410ms   | 389 ms  |
+| Rust 0.0.3 |  348 ms |  328ms   | 350 ms  |
 
-**41623 ms / 389 ms = 107 times**
+**41623 ms / 328 ms = 126 times**
 
 
 ## Case 2 - Sequence Execution
@@ -133,5 +136,5 @@ new countCh, sumCh, stdout(`rho:io:stdout`) in {
 | Scala      |112195 ms| 109148 ms  | 108708 ms | 
 | Rust 0.0.1 |  3676 ms|  3690ms    | 3393 ms   |
 | Rust 0.0.2 |  3020 ms |  3106 ms  | 3109 ms   |
-
-**108708 ms / 3020 ms = 35 times**
+| Rust 0.0.3 |  2248 ms |  2224 ms  | 2236 ms   |
+**108708 ms / 2224 ms = 48 times**
