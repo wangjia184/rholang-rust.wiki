@@ -4,8 +4,8 @@
 Source code 
 
 * v0.0.1: https://github.com/wangjia184/rholang-rust/tree/0.0.1
-* v0.0.2: 
-& v0.0.3: https://github.com/wangjia184/rholang-rust/tree/main
+* v0.0.2 
+* v0.0.3: https://github.com/wangjia184/rholang-rust/tree/main
 
 The prototype of rho-runtime is out, it only supports a few keywords, including send/receive/par/if/int, with an in-memory tuplespace. Although the language feature is limited at this moment, no pattern matching, even error check is not all in place, still we can perform a test to compare its performance with the Scala edition.
 
